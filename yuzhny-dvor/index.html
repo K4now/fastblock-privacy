@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Южный двор · Карантинная площадка</title>
+<meta name="description" content="Вымышленный пример предпроекта. Объёмная модель, эскизный генплан, разрез ангара и расчёт материалов.">
+<meta name="theme-color" content="#183c33">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap head">
+<svg width="48" height="36" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 32V20Q15 -4 28 20V32M8 32V22Q15 9 22 22V32M15 8H32Q39 8 46 20V32ZM28 20H46M2 32H15"/></svg>
+<div class="brand">Южный двор</div><div class="demo">Демо</div><div class="tag">Эскизный предпроект</div>
+</div></header>
+<main class="wrap">
+<div class="title"><h1>Карантинная площадка</h1><p>Условный участок · 96 × 72 м · 6&nbsp;912&nbsp;м²</p></div>
+<nav aria-label="Виды проекта">
+<button data-view="model" class="active">3D-модель</button><button data-view="plan">Генплан</button><button data-view="shed">Ангар</button><button data-view="cost">Смета</button>
+</nav>
+<div id="spatial">
+<section>
+<div id="view3"><div class="map" id="model"><div id="canvas"></div><div id="marks"></div>
+<div class="tools"><button id="roof">Снять крыши</button><button id="labels">Номера</button><button id="snap">Снимок</button></div>
+<div class="zoom"><button data-zoom="1.25" aria-label="Приблизить">+</button><button data-zoom="0.8" aria-label="Отдалить">−</button><button data-zoom="0" aria-label="Исходный вид">⟲</button></div>
+<span id="hint">Потяните для поворота</span></div>
+<div class="cameras"><button class="on">Общий вид</button><button>Въезд</button><button>Внутри</button><button>Подвоз</button><button>Вывоз</button></div>
+</div>
+<div id="plan" hidden>
+<div class="map paper"><div id="drawing"></div><span class="tip">Нажмите на объект, чтобы увеличить план</span>
+<div class="zoom"><button data-zoom="1.35" aria-label="Приблизить">+</button><button data-zoom="0.74" aria-label="Отдалить">−</button><button data-zoom="0" aria-label="Весь план">⟲</button></div></div>
+<div class="layerbar"><label><input id="traffic" type="checkbox" checked> Маршруты</label><label><input id="util" type="checkbox"> Сети</label><a download href="Dvor_plan.dxf">Скачать DXF</a></div>
+<div id="keys"></div>
+<div class="ruler"><button id="rule">Измерить расстояние</button><span id="result">Выберите две точки на плане</span><button id="vector">План в SVG</button></div>
+</div>
+<div class="detail" aria-live="polite"></div>
+</section>
+<aside><h2>Экспликация</h2><p>Выберите объект для просмотра</p><div id="list"></div></aside>
+</div>
+<section id="land">
+<div class="title"><h2>Баланс территории</h2><p>Площадь по контурам генплана</p></div>
+<div id="bar"></div><div id="zones"></div>
+<details><summary>Что проверить при выборе участка</summary><p>Для начала понадобятся границы и высоты по съёмке, виды разрешённого использования, ограничения застройки, расстояния до соседних объектов и данные о ветре. У этого примера нет географической привязки, поэтому направление ветра и санитарные расстояния не заданы.</p><p>До утверждения планировки нужно проверить с проектировщиком проезды, развороты машин, места подключения сетей и водоотведение. С ветеринарным специалистом уточнить разделение потоков, изоляцию партий и порядок вывоза навоза. Маршруты на схеме показывают только направления.</p></details>
+</section>
+<section id="shed" hidden>
+<div class="title"><h2>Ангар для овец</h2><p>01 &nbsp; / &nbsp; 36 × 12 м &nbsp; / &nbsp; 432 м²</p></div>
+<div class="sheets">
+<article><h3>План секций</h3><div id="floor"></div><p>Два ряда по шесть секций. Условная площадь одной секции 6 × 4,5 = 27 м². Центральный проход занимает 108 м². На секции остаётся 324 м² до вычета оборудования.</p></article>
+<article><h3>Поперечный разрез</h3><div id="cut"></div><p>Идея конструкции включает стальной каркас, ПВХ-тент и винтовые сваи. На полу предусмотрены дорожные плиты с герметизацией швов. Число свай, основание и узлы требуют инженерного расчёта.</p></article>
+</div>
+<h3>Пример расчёта загрузки</h3>
+<div id="load"><label>Голов в секции <input type="number" value="10" id="heads" min="1" max="999" step="1"></label><label>Дней на партию <input type="number" value="21" id="days" min="1" max="365"></label><label>Дней перерыва <input type="number" value="3" id="gap" min="0" max="365"></label></div>
+<p id="throughput" aria-live="polite"></p>
+<p>Пример для одного ангара при полной загрузке. Числа условны. Допустимое поголовье, срок карантина и интервалы между партиями уточняют для конкретных животных и условий экспорта.</p>
+</section>
+<section id="cost" hidden>
+<div class="title"><h2>Расчёт затрат</h2><button class="download" id="csv">Скачать CSV</button></div>
+<p>Расчёт охватывает два ангара и ограждение. Сравните два варианта и измените цены в рублях. Итоги по шести статьям не включают весь комплекс.</p>
+<div class="compare"><button id="base" class="selected">Базовый пример</button><button id="ref">По каталогам</button></div>
+<div id="variant"></div><div id="lines"></div>
+<div class="total"><b>Итого по выборке</b><strong id="sum"></strong></div>
+<p id="delta"></p><button class="restore" id="restore">Вернуть исходные цены</button>
+<h3>Откуда взялись объёмы</h3><p>Площадь двух ангаров составляет 2 × 36 × 12 = 864 м². На пол одного ангара приходится 6 рядов по 6 плит размером 6 × 2 м без запаса. Длина внутренних швов на двух полах составляет 2 × (5 × 36 + 5 × 12) = 480 м. Из периметра 336 м вычтены два проёма 8 и 5 м.</p>
+<h3>Что уточнить у подрядчиков</h3><p>У завода ангаров запросить комплектность каркаса и тента, у поставщика плит уточнить марку, доставку и разгрузку. Отдельно оценить сваи, основание, сети, проезды, загоны, вспомогательные здания, оборудование и эксплуатацию. Эти расходы в итог не входят.</p></section>
+<section id="samples">
+<div class="title"><h2>Материалы и поставщики</h2><p>Образцы поверхностей · Poly Haven</p></div>
+<div class="swatches" id="tiles"></div>
+<p class="small">Текстуры передают вид поверхностей. Нажмите на образец, чтобы скачать файл WebP. <a href="https://polyhaven.com/license" rel="noopener" target="_blank">Лицензия CC0</a></p>
+<div class="suppliers">
+<article><h3>Дорожная плита ПДН 2-6</h3>
+<p>В каталоге завода КПД 210 в Волгодонске указаны размеры 6 000 × 2 000 × 140 мм и масса 4,2 т. Для двух полов по 36 плит это <b>302,4 т без запаса</b>. Марку, пригодность для пола и схему укладки должен проверить конструктор.</p>
+<a href="https://kpd210.ru/products/plita-pdn-2-6/" target="_blank" rel="noopener">КПД 210 · характеристики</a>
+<a href="https://zhbi25.ru/catalog/plity-zbi/plity-doroznye/plity-doroznye-pdn/plity-doroznye" target="_blank" rel="noopener">Спасский завод ЖБИ · цена для сравнения</a></article>
+<article><h3>Каркас и тентовое покрытие</h3>
+<p>«Неоспецтент» указывает ориентир 4 500–7 000 ₽ за м² пола для комплекта без монтажа. Для 864 м² это 3,89–6,05 млн ₽. Нагрузки, ворота и комплектацию нужно уточнять. У Б-Истокского РТПС другой материал тента, сравнивать его с ПВХ напрямую нельзя.</p>
+<a href="https://tentangary.ru/" target="_blank" rel="noopener">Неоспецтент · ПВХ и стальной каркас</a>
+<a href="https://angary.istokrtps.ru/" target="_blank" rel="noopener">Б-Истокское РТПС · пример для КРС</a></article>
+</div>
+<details><summary>Что включить в запрос поставщику</summary><p>Два ангара 12 × 36 м с проходом по 3 м. Просим отдельно указать стоимость каркаса, ПВХ-покрытия, ворот, креплений, монтажа, доставки и разгрузки. Уточнить состав документации, расчётные нагрузки, гарантию, НДС, сроки изготовления и срок действия предложения.</p><p>Для плит запросить стоимость 72 шт. ПДН 2-6 с паспортами, порядок отгрузки партии массой 302,4 т и стоимость перевозки по адресу площадки. Это пример запроса для сравнения условий.</p></details>
+<details><summary>Источники текстур</summary><p id="credits"></p></details>
+</section>
+<footer><span>Учебный пример без привязки к местности. Для строительства не применяется.</span><span>Южный двор &nbsp; / &nbsp; Эскиз</span></footer>
+</main>
+<script src="data.js"></script><script src="app.js"></script><script src="extra.js"></script><script src="three.js"></script><script src="raster.js"></script><script src="model.js"></script>
+</body></html>
